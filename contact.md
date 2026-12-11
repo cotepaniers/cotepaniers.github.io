@@ -2,8 +2,6 @@
 title: Côté Paniers, l'AMAP de Charenton-le-Pont !
 subtitle: Des paniers de légumes bio, oeufs, produits laitiers chaque semaine...
 layout: page
-hero_image: /img/bannière_pages
-hero_height: is-fullwidth
 show_sidebar: false
 ---
 
