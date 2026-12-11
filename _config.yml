@@ -39,8 +39,6 @@ plugins:
   - jekyll-feed
   - jekyll-sitemap
   - jekyll-seo-tag
-  - kramdown
-  - rouge
 
 # Exclude from processing.
 # The following items will not be processed, by default.
@@ -77,8 +75,6 @@ sass:
   load_paths:
     - .
     - node_modules
-
-google_analytics: UA-155306021-1
 
 defaults:
   -
