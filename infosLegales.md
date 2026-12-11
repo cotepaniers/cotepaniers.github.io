@@ -2,8 +2,6 @@
 title: Rejoignez l'AMAP de Charenton le Pont, Côté Paniers
 subtitle: Des paniers de légumes bio, oeufs, produits laitiers chaque semaine...
 layout: page
-hero_image: /img/bannière_pages
-hero_height: is-small
 show_sidebar: false
 ---
 

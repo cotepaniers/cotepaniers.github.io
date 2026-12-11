@@ -1,157 +1,103 @@
-.hero.hero-custom.home-hero {
+// ---------------------------------------------------------------
+// Bannière du haut de page (voir _includes/hero.html)
+//
+// Principe : le cadre de la bannière a exactement les proportions
+// de l'image (2048 x 768). L'image remplit donc toujours le cadre
+// sans être rognée ni déformée, sur ordinateur comme sur téléphone.
+// ---------------------------------------------------------------
+
+$banner-cream: #f4efe3;
+$banner-green: #163f2a;
+
+.hero-custom {
+  position: relative;
+  width: 100%;
+  background-color: $banner-cream;
+}
+
+.hero-banner {
+  width: 100%;
+  aspect-ratio: 2048 / 768;
+  background-color: $banner-cream;
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
-  background-origin: content-box;
-  padding: 0;
-  width: 100vw;
-  max-width: 100vw;
-  min-height: 450px;
-  margin-left: calc(50% - 50vw);
 }
 
-.hero.hero-custom:not(.home-hero) {
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  width: 100vw;
-  max-width: 100vw;
-  margin-left: calc(50% - 50vw);
-  padding-top: 4rem;
+// Version légère des images pour les téléphones (1024 px de large)
+.home-hero .hero-banner { background-image: url('/img/banniere-accueil-mobile.jpg'); }
+.page-hero .hero-banner { background-image: url('/img/banniere-pages-mobile.jpg'); }
+
+// Version pleine taille pour les écrans plus larges
+@media (min-width: 769px) {
+  .home-hero .hero-banner { background-image: url('/img/banniere-accueil.jpg'); }
+  .page-hero .hero-banner { background-image: url('/img/banniere-pages.jpg'); }
 }
 
-.hero.hero-custom.home-hero .hero-body {
-  min-height: 450px;
-  padding-top: 2rem;
-  padding-bottom: 1rem;
+// Sur très grand écran, la bannière des pages intérieures ne dépasse pas 480 px de haut :
+// seul le ciel vide en haut de l'image est alors masqué.
+.page-hero .hero-banner {
+  max-height: 480px;
+  background-position: center bottom;
 }
 
-.hero.hero-custom:not(.home-hero) .hero-body {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 340px;
-  padding-top: 2.5rem;
-  padding-bottom: 2.5rem;
-}
-
-.hero.hero-custom:not(.home-hero) .hero-body .container {
-  width: min(62%, 700px);
-  max-width: 700px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+// Titre et sous-titre des pages intérieures
+.hero-custom .hero-text {
   text-align: center;
-}
+  padding: 1rem 1rem 1.25rem;
 
-.hero.hero-custom:not(.home-hero) .title,
-.hero.hero-custom:not(.home-hero) .subtitle {
-  color: #163f2a;
-  text-align: center;
-  max-width: 100%;
-  line-height: 1.15;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-}
-
-.hero.hero-custom:not(.home-hero) .title {
-  margin-bottom: 0.5rem;
-}
-
-.hero.hero-custom:not(.home-hero) .subtitle {
-  margin-top: 0;
-}
-
-.home-hero .hero-body .column {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-}
-
-.home-hero .hero-body .column .button {
-  margin-top: 0.35rem;
-}
-
-.home-hero .hero-body .column .content {
-  margin-bottom: 0.35rem;
-}
-
-@media (max-width: 768px) {
-  .hero.hero-custom.home-hero,
-  .hero.hero-custom:not(.home-hero) {
-    width: 100%;
-    max-width: 100%;
-    margin-left: 0;
-    overflow: hidden;
-    background-size: cover;
-    background-position: center center;
+  .title,
+  .subtitle {
+    color: $banner-green;
+    line-height: 1.15;
+    overflow-wrap: break-word;
   }
 
-  .hero.hero-custom.home-hero {
-    min-height: 260px;
+  .title {
+    font-size: 1.6rem;
+    margin-bottom: 0.4rem;
   }
 
-  .hero.hero-custom.home-hero .hero-body {
-    min-height: 260px;
-    padding: 1.5rem 0.75rem;
+  .subtitle {
+    font-size: 1.05rem;
+    margin-top: 0;
   }
+}
 
-  .hero.hero-custom:not(.home-hero) {
-    padding-top: 1rem;
-  }
-
-  .hero.hero-custom:not(.home-hero) .hero-body {
-    min-height: 220px;
-    padding: 1.25rem 0.5rem;
+// Sur écran large, le titre est posé au centre de la bannière,
+// dans la zone vide entre les légumes (à gauche) et le personnage (à droite).
+@media (min-width: 769px) {
+  .page-hero .hero-text {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 27%;
+    right: 27%;
+    padding: 0 0.5rem 8%;
+    display: flex;
+    flex-direction: column;
     justify-content: center;
-  }
+    align-items: center;
 
-  .hero.hero-custom:not(.home-hero) .hero-body .container {
-    width: 100%;
-    max-width: 100%;
-    padding: 0 0.5rem;
-    margin: 0;
-  }
+    .title {
+      font-size: clamp(1.4rem, 2.6vw, 2.75rem);
+    }
 
-  .hero.hero-custom:not(.home-hero) .title {
-    font-size: clamp(1.8rem, 9vw, 2.5rem);
-    line-height: 1.1;
-  }
-
-  .hero.hero-custom:not(.home-hero) .subtitle {
-    font-size: clamp(1rem, 4vw, 1.4rem);
-    line-height: 1.2;
+    .subtitle {
+      font-size: clamp(0.95rem, 1.35vw, 1.4rem);
+    }
   }
 }
 
-@media (max-width: 480px) and (orientation: portrait) {
-  .hero.hero-custom.home-hero {
-    min-height: 210px;
-  }
+// Bouton « Rejoignez nous ! » sous la bannière d'accueil
+.hero-custom .hero-cta {
+  text-align: center;
+  padding: 0.75rem 1rem 1.25rem;
+}
 
-  .hero.hero-custom.home-hero .hero-body {
-    min-height: 210px;
-    padding: 1rem 0.5rem;
-  }
-
-  .hero.hero-custom:not(.home-hero) {
-    padding-top: 0.75rem;
-  }
-
-  .hero.hero-custom:not(.home-hero) .hero-body {
-    min-height: 190px;
-    padding: 0.75rem 0.4rem;
-  }
-
-  .hero.hero-custom:not(.home-hero) .title {
-    font-size: clamp(1.4rem, 7vw, 2rem);
-    line-height: 1.1;
-  }
-
-  .hero.hero-custom:not(.home-hero) .subtitle {
-    font-size: clamp(0.9rem, 4vw, 1.2rem);
-    line-height: 1.2;
+// Le menu en haut reste lisible sur téléphone (texte des liens déroulants)
+@media (max-width: 1023px) {
+  .navbar-menu .navbar-dropdown .navbar-item {
+    white-space: normal;
   }
 }

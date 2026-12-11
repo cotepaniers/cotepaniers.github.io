@@ -1,17 +1,24 @@
-<section class="hero {% if page.hero_height %} {{ page.hero_height }} {% else %} is-medium {% endif %} is-bold is-primary hero-custom{% if page.url == '/' %} home-hero{% endif %}" {% if page.url == '/' %}{% assign hero_bg = page.hero_image | default: '/img/Banniere_site.png' %} style="background: url('{{ hero_bg | prepend: site.baseurl }}') center center / cover no-repeat; background-color: #f4efe3;" {% else %} style="background: url('{{ '/Banniere_pages-2.png' | prepend: site.baseurl }}') center center / cover no-repeat; background-color: #f4efe3;" {% endif %}>
-    <div class="hero-body">
-        <div class="container">
+{% comment %}
+  Bannière du haut de page.
+  L'image garde toujours ses proportions d'origine (2048 x 768) : elle n'est jamais rognée,
+  quel que soit l'écran. Pour changer de bannière, remplacez les fichiers
+  img/banniere-accueil.jpg / img/banniere-pages.jpg (et leurs versions -mobile.jpg, 1024 px de large)
+  par une image de même format.
+{% endcomment %}
+{% if page.url == '/' %}{% assign hero_kind = 'home-hero' %}{% else %}{% assign hero_kind = 'page-hero' %}{% endif %}
+<section class="hero-custom {{ hero_kind }}">
+    <div class="hero-banner" role="img" aria-label="Bannière Côté Paniers : produits bio en circuits courts"></div>
+    {% if hero_kind == 'page-hero' and page.title %}
+        <div class="hero-text">
             <p class="title is-2">{{ page.title }}</p>
             {% if page.subtitle %}
-                <p class="subtitle is-3">{{ page.subtitle }}</p>
+                <p class="subtitle is-4">{{ page.subtitle }}</p>
             {% endif %}
         </div>
-    </div>
+    {% endif %}
     {% if page.hero_link %}
         <div class="hero-cta">
-            <div class="container">
-                <a href="{{ page.hero_link | prepend: site.baseurl }}" class="button is-primary is-large">{{ page.hero_link_text }}</a>
-            </div>
+            <a href="{{ page.hero_link | prepend: site.baseurl }}" class="button is-primary is-medium">{{ page.hero_link_text }}</a>
         </div>
     {% endif %}
 </section>
