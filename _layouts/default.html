@@ -15,12 +15,7 @@
     <main class="section">
       <div class="container">
         <div class="columns is-variable is-6">
-          {% if page.menubar %}
-            <aside class="column is-3">
-              {% include menubar.html %}
-            </aside>
-          {% endif %}
-          <div class="column {% if page.menubar %}is-9{% else %}is-12{% endif %}">
+          <div class="column is-12">
             {{ content }}
           </div>
         </div>
