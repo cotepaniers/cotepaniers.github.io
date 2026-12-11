@@ -17,7 +17,10 @@ $banner-green: #163f2a;
 
 .hero-banner {
   width: 100%;
-  aspect-ratio: 2048 / 768;
+  // Hauteur = 37,5 % de la largeur (768 / 2048). Cette méthode marche sur
+  // tous les téléphones, même anciens (contrairement à « aspect-ratio »).
+  height: 0;
+  padding-top: 37.5%;
   background-color: $banner-cream;
   background-position: center center;
   background-repeat: no-repeat;
@@ -37,8 +40,14 @@ $banner-green: #163f2a;
 // Sur très grand écran, la bannière des pages intérieures ne dépasse pas 480 px de haut :
 // seul le ciel vide en haut de l'image est alors masqué.
 .page-hero .hero-banner {
-  max-height: 480px;
   background-position: center bottom;
+}
+
+@media (min-width: 1280px) {
+  .page-hero .hero-banner {
+    padding-top: 0;
+    height: 480px;
+  }
 }
 
 // Titre et sous-titre des pages intérieures
